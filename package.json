@@ -1,0 +1,5 @@
+{
+  "name": "dashboard-materias",
+  "private": true,
+  "workspaces": ["apps/*", "packages/*"]
+}
