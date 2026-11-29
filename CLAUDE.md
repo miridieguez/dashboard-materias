@@ -40,7 +40,7 @@ Monorepo con npm workspaces, subido a GitHub (`miridieguez/dashboard-materias`).
 dashboard-materias/
   apps/            (vacía)
   packages/
-    dominio/       TypeScript 7, Vitest 5, Zod 4. Tiene schemas, tipos y validación del plan (pasos 1 a 3 de la etapa 1)
+    dominio/       TypeScript 7, Vitest 5, Zod 4. Tiene schemas, tipos, validación del plan y estado de materias (pasos 1 a 4 de la etapa 1)
   .gitignore       node_modules, dist, .env, .expo
   package.json     workspaces ["apps/*", "packages/*"]; scripts test y build que corren en todos los paquetes
   tsconfig.base.json   target ES2022, strict, esModuleInterop, skipLibCheck, forceConsistentCasingInFileNames
@@ -208,7 +208,7 @@ Si se vence la regularidad o el usuario recursa, se borra o cambia el estado, pe
 | Aprobadas sin nota | cantidad de materias aprobadas cuyo intento aprobado no tiene nota; sirve para avisar que el promedio está incompleto |
 | Promedio sin aplazos | promedio de las notas de las materias aprobadas (las que tienen nota) |
 | Promedio con aplazos | promedio de todos los intentos con nota, aprobados y aplazos |
-| Vencimiento por aplazos | aplazos con fecha del **mismo mes o posterior** a `fechaRegularizacion` (todos, si no hay fecha); vence al llegar a `maximo` |
+| Vencimiento por aplazos | aplazos con fecha del **mismo mes o posterior** a `fechaRegularizacion` (todos, si no hay fecha de regularización; un aplazo sin fecha también cuenta); vence al llegar a `maximo` |
 | Intentos restantes | `maximo` menos los aplazos que cuentan para el vencimiento (los corazones del detalle) |
 | Vencimiento por fecha | meses entre `fechaRegularizacion` y `hoy` (parámetro); vence al llegar a `meses`. Sin `fechaRegularizacion`, no vence |
 | Disponible | pendiente y con todas las `paraCursar` cumplidas |
