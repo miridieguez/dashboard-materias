@@ -1,0 +1,1177 @@
+{
+  "id": "utn-frba-sistemas-2023",
+  "version": 1,
+  "nombre": "Ingeniería en Sistemas de Información",
+  "facultad": "UTN FRBA",
+  "regimen": {
+    "escala": {
+      "min": 1,
+      "max": 10,
+      "aprobacion": 6
+    },
+    "vencimientoRegularidad": {
+      "porFecha": null,
+      "porAplazos": null
+    }
+  },
+  "materias": [
+    {
+      "id": "082021",
+      "nombre": "Algoritmos y Estructura de Datos",
+      "anio": 1,
+      "duracion": "anual",
+      "horasSemanales": 5,
+      "correlativas": {
+        "paraCursar": [],
+        "paraRendir": []
+      }
+    },
+    {
+      "id": "082022",
+      "nombre": "Arquitectura de Computadores",
+      "anio": 1,
+      "duracion": "anual",
+      "horasSemanales": 4,
+      "correlativas": {
+        "paraCursar": [],
+        "paraRendir": []
+      }
+    },
+    {
+      "id": "232010",
+      "nombre": "Lógica y Estructuras Discretas",
+      "anio": 1,
+      "duracion": "anual",
+      "horasSemanales": 3,
+      "correlativas": {
+        "paraCursar": [],
+        "paraRendir": []
+      }
+    },
+    {
+      "id": "232011",
+      "nombre": "Sistemas y Procesos de Negocio",
+      "anio": 1,
+      "duracion": "anual",
+      "horasSemanales": 3,
+      "correlativas": {
+        "paraCursar": [],
+        "paraRendir": []
+      }
+    },
+    {
+      "id": "950605",
+      "nombre": "Física I",
+      "anio": 1,
+      "duracion": "anual",
+      "horasSemanales": 5,
+      "correlativas": {
+        "paraCursar": [],
+        "paraRendir": []
+      }
+    },
+    {
+      "id": "950701",
+      "nombre": "Álgebra y Geometría Analítica",
+      "anio": 1,
+      "duracion": "anual",
+      "horasSemanales": 5,
+      "correlativas": {
+        "paraCursar": [],
+        "paraRendir": []
+      }
+    },
+    {
+      "id": "950702",
+      "nombre": "Análisis Matemático I",
+      "anio": 1,
+      "duracion": "anual",
+      "horasSemanales": 5,
+      "correlativas": {
+        "paraCursar": [],
+        "paraRendir": []
+      }
+    },
+    {
+      "id": "951602",
+      "nombre": "Inglés Técnico Nivel I",
+      "anio": 1,
+      "duracion": "anual",
+      "horasSemanales": 2,
+      "correlativas": {
+        "paraCursar": [],
+        "paraRendir": []
+      }
+    },
+    {
+      "id": "082025",
+      "nombre": "Sintaxis y Semántica de los Lenguajes",
+      "anio": 2,
+      "duracion": "anual",
+      "horasSemanales": 4,
+      "correlativas": {
+        "paraCursar": [
+          {
+            "materia": "082021",
+            "condicion": "regularizada"
+          },
+          {
+            "materia": "232010",
+            "condicion": "regularizada"
+          }
+        ],
+        "paraRendir": [
+          {
+            "materia": "082021",
+            "condicion": "regularizada"
+          },
+          {
+            "materia": "232010",
+            "condicion": "regularizada"
+          }
+        ]
+      }
+    },
+    {
+      "id": "082026",
+      "nombre": "Paradigmas de Programación",
+      "anio": 2,
+      "duracion": "anual",
+      "horasSemanales": 4,
+      "correlativas": {
+        "paraCursar": [
+          {
+            "materia": "082021",
+            "condicion": "regularizada"
+          },
+          {
+            "materia": "232010",
+            "condicion": "regularizada"
+          }
+        ],
+        "paraRendir": [
+          {
+            "materia": "082021",
+            "condicion": "regularizada"
+          },
+          {
+            "materia": "232010",
+            "condicion": "regularizada"
+          }
+        ]
+      }
+    },
+    {
+      "id": "082027",
+      "nombre": "Sistemas Operativos",
+      "anio": 2,
+      "duracion": "cuatrimestral",
+      "horasSemanales": 8,
+      "correlativas": {
+        "paraCursar": [
+          {
+            "materia": "082022",
+            "condicion": "regularizada"
+          }
+        ],
+        "paraRendir": [
+          {
+            "materia": "082022",
+            "condicion": "regularizada"
+          }
+        ]
+      }
+    },
+    {
+      "id": "232020",
+      "nombre": "Análisis de Sistemas de Información",
+      "anio": 2,
+      "duracion": "anual",
+      "horasSemanales": 6,
+      "correlativas": {
+        "paraCursar": [
+          {
+            "materia": "082021",
+            "condicion": "regularizada"
+          },
+          {
+            "materia": "232011",
+            "condicion": "regularizada"
+          }
+        ],
+        "paraRendir": [
+          {
+            "materia": "082021",
+            "condicion": "regularizada"
+          },
+          {
+            "materia": "232011",
+            "condicion": "regularizada"
+          }
+        ]
+      }
+    },
+    {
+      "id": "951604",
+      "nombre": "Ingeniería y Sociedad",
+      "anio": 2,
+      "duracion": "cuatrimestral",
+      "horasSemanales": 4,
+      "correlativas": {
+        "paraCursar": [],
+        "paraRendir": []
+      }
+    },
+    {
+      "id": "950703",
+      "nombre": "Análisis Matemático II",
+      "anio": 2,
+      "duracion": "anual",
+      "horasSemanales": 5,
+      "correlativas": {
+        "paraCursar": [
+          {
+            "materia": "950701",
+            "condicion": "regularizada"
+          },
+          {
+            "materia": "950702",
+            "condicion": "regularizada"
+          }
+        ],
+        "paraRendir": [
+          {
+            "materia": "950701",
+            "condicion": "regularizada"
+          },
+          {
+            "materia": "950702",
+            "condicion": "regularizada"
+          }
+        ]
+      }
+    },
+    {
+      "id": "950606",
+      "nombre": "Física II",
+      "anio": 2,
+      "duracion": "anual",
+      "horasSemanales": 5,
+      "correlativas": {
+        "paraCursar": [
+          {
+            "materia": "950605",
+            "condicion": "regularizada"
+          },
+          {
+            "materia": "950702",
+            "condicion": "regularizada"
+          }
+        ],
+        "paraRendir": [
+          {
+            "materia": "950605",
+            "condicion": "regularizada"
+          },
+          {
+            "materia": "950702",
+            "condicion": "regularizada"
+          }
+        ]
+      }
+    },
+    {
+      "id": "951603",
+      "nombre": "Inglés Técnico Nivel II",
+      "anio": 2,
+      "duracion": "anual",
+      "horasSemanales": 2,
+      "correlativas": {
+        "paraCursar": [
+          {
+            "materia": "951602",
+            "condicion": "regularizada"
+          }
+        ],
+        "paraRendir": [
+          {
+            "materia": "951602",
+            "condicion": "regularizada"
+          }
+        ]
+      }
+    },
+    {
+      "id": "232031",
+      "nombre": "Desarrollo de Software",
+      "anio": 3,
+      "duracion": "cuatrimestral",
+      "horasSemanales": 8,
+      "correlativas": {
+        "paraCursar": [
+          {
+            "materia": "082026",
+            "condicion": "regularizada"
+          },
+          {
+            "materia": "232020",
+            "condicion": "regularizada"
+          },
+          {
+            "materia": "082021",
+            "condicion": "aprobada"
+          },
+          {
+            "materia": "232010",
+            "condicion": "aprobada"
+          }
+        ],
+        "paraRendir": [
+          {
+            "materia": "082026",
+            "condicion": "regularizada"
+          },
+          {
+            "materia": "232020",
+            "condicion": "regularizada"
+          },
+          {
+            "materia": "082021",
+            "condicion": "aprobada"
+          },
+          {
+            "materia": "232010",
+            "condicion": "aprobada"
+          }
+        ]
+      }
+    },
+    {
+      "id": "232033",
+      "nombre": "Análisis Numérico",
+      "anio": 3,
+      "duracion": "cuatrimestral",
+      "horasSemanales": 6,
+      "correlativas": {
+        "paraCursar": [
+          {
+            "materia": "950703",
+            "condicion": "regularizada"
+          },
+          {
+            "materia": "950701",
+            "condicion": "aprobada"
+          },
+          {
+            "materia": "950702",
+            "condicion": "aprobada"
+          }
+        ],
+        "paraRendir": [
+          {
+            "materia": "950703",
+            "condicion": "regularizada"
+          },
+          {
+            "materia": "950701",
+            "condicion": "aprobada"
+          },
+          {
+            "materia": "950702",
+            "condicion": "aprobada"
+          }
+        ]
+      }
+    },
+    {
+      "id": "232034",
+      "nombre": "Diseño de Sistemas de Información",
+      "anio": 3,
+      "duracion": "anual",
+      "horasSemanales": 6,
+      "correlativas": {
+        "paraCursar": [
+          {
+            "materia": "082026",
+            "condicion": "regularizada"
+          },
+          {
+            "materia": "232020",
+            "condicion": "regularizada"
+          },
+          {
+            "materia": "082021",
+            "condicion": "aprobada"
+          },
+          {
+            "materia": "232011",
+            "condicion": "aprobada"
+          },
+          {
+            "materia": "951602",
+            "condicion": "aprobada"
+          }
+        ],
+        "paraRendir": [
+          {
+            "materia": "082026",
+            "condicion": "regularizada"
+          },
+          {
+            "materia": "232020",
+            "condicion": "regularizada"
+          },
+          {
+            "materia": "082021",
+            "condicion": "aprobada"
+          },
+          {
+            "materia": "232011",
+            "condicion": "aprobada"
+          },
+          {
+            "materia": "951602",
+            "condicion": "aprobada"
+          }
+        ]
+      }
+    },
+    {
+      "id": "950309",
+      "nombre": "Economía",
+      "anio": 3,
+      "duracion": "cuatrimestral",
+      "horasSemanales": 6,
+      "correlativas": {
+        "paraCursar": [
+          {
+            "materia": "950701",
+            "condicion": "aprobada"
+          },
+          {
+            "materia": "950702",
+            "condicion": "aprobada"
+          }
+        ],
+        "paraRendir": [
+          {
+            "materia": "950701",
+            "condicion": "aprobada"
+          },
+          {
+            "materia": "950702",
+            "condicion": "aprobada"
+          }
+        ]
+      }
+    },
+    {
+      "id": "950704",
+      "nombre": "Probabilidad y Estadística",
+      "anio": 3,
+      "duracion": "cuatrimestral",
+      "horasSemanales": 6,
+      "correlativas": {
+        "paraCursar": [
+          {
+            "materia": "950701",
+            "condicion": "regularizada"
+          },
+          {
+            "materia": "950702",
+            "condicion": "regularizada"
+          }
+        ],
+        "paraRendir": [
+          {
+            "materia": "950701",
+            "condicion": "regularizada"
+          },
+          {
+            "materia": "950702",
+            "condicion": "regularizada"
+          }
+        ]
+      }
+    },
+    {
+      "id": "232030",
+      "nombre": "Bases de Datos",
+      "anio": 3,
+      "duracion": "cuatrimestral",
+      "horasSemanales": 8,
+      "correlativas": {
+        "paraCursar": [
+          {
+            "materia": "082025",
+            "condicion": "regularizada"
+          },
+          {
+            "materia": "232020",
+            "condicion": "regularizada"
+          },
+          {
+            "materia": "082021",
+            "condicion": "aprobada"
+          },
+          {
+            "materia": "232010",
+            "condicion": "aprobada"
+          }
+        ],
+        "paraRendir": [
+          {
+            "materia": "082025",
+            "condicion": "regularizada"
+          },
+          {
+            "materia": "232020",
+            "condicion": "regularizada"
+          },
+          {
+            "materia": "082021",
+            "condicion": "aprobada"
+          },
+          {
+            "materia": "232010",
+            "condicion": "aprobada"
+          }
+        ]
+      }
+    },
+    {
+      "id": "232032",
+      "nombre": "Comunicación de Datos",
+      "anio": 3,
+      "duracion": "cuatrimestral",
+      "horasSemanales": 8,
+      "correlativas": {
+        "paraCursar": [
+          {
+            "materia": "082022",
+            "condicion": "aprobada"
+          },
+          {
+            "materia": "950605",
+            "condicion": "aprobada"
+          }
+        ],
+        "paraRendir": [
+          {
+            "materia": "082022",
+            "condicion": "aprobada"
+          },
+          {
+            "materia": "950605",
+            "condicion": "aprobada"
+          }
+        ]
+      }
+    },
+    {
+      "id": "950310",
+      "nombre": "Legislación",
+      "anio": 4,
+      "duracion": "cuatrimestral",
+      "horasSemanales": 4,
+      "correlativas": {
+        "paraCursar": [
+          {
+            "materia": "951604",
+            "condicion": "regularizada"
+          }
+        ],
+        "paraRendir": [
+          {
+            "materia": "951604",
+            "condicion": "regularizada"
+          }
+        ]
+      }
+    },
+    {
+      "id": "232045",
+      "nombre": "Administración de Sistemas de Información",
+      "anio": 4,
+      "duracion": "anual",
+      "horasSemanales": 6,
+      "correlativas": {
+        "paraCursar": [
+          {
+            "materia": "232034",
+            "condicion": "regularizada"
+          },
+          {
+            "materia": "950309",
+            "condicion": "regularizada"
+          },
+          {
+            "materia": "232020",
+            "condicion": "aprobada"
+          }
+        ],
+        "paraRendir": [
+          {
+            "materia": "232034",
+            "condicion": "regularizada"
+          },
+          {
+            "materia": "950309",
+            "condicion": "regularizada"
+          },
+          {
+            "materia": "232020",
+            "condicion": "aprobada"
+          }
+        ]
+      }
+    },
+    {
+      "id": "232041",
+      "nombre": "Redes de Datos",
+      "anio": 4,
+      "duracion": "cuatrimestral",
+      "horasSemanales": 8,
+      "correlativas": {
+        "paraCursar": [
+          {
+            "materia": "082027",
+            "condicion": "regularizada"
+          },
+          {
+            "materia": "232032",
+            "condicion": "regularizada"
+          }
+        ],
+        "paraRendir": [
+          {
+            "materia": "082027",
+            "condicion": "regularizada"
+          },
+          {
+            "materia": "232032",
+            "condicion": "regularizada"
+          }
+        ]
+      }
+    },
+    {
+      "id": "232042",
+      "nombre": "Investigación Operativa",
+      "anio": 4,
+      "duracion": "cuatrimestral",
+      "horasSemanales": 8,
+      "correlativas": {
+        "paraCursar": [
+          {
+            "materia": "232033",
+            "condicion": "regularizada"
+          },
+          {
+            "materia": "950704",
+            "condicion": "regularizada"
+          }
+        ],
+        "paraRendir": [
+          {
+            "materia": "232033",
+            "condicion": "regularizada"
+          },
+          {
+            "materia": "950704",
+            "condicion": "regularizada"
+          }
+        ]
+      }
+    },
+    {
+      "id": "232040",
+      "nombre": "Ingeniería y Calidad de Software",
+      "anio": 4,
+      "duracion": "cuatrimestral",
+      "horasSemanales": 6,
+      "correlativas": {
+        "paraCursar": [
+          {
+            "materia": "232030",
+            "condicion": "regularizada"
+          },
+          {
+            "materia": "232031",
+            "condicion": "regularizada"
+          },
+          {
+            "materia": "232034",
+            "condicion": "regularizada"
+          },
+          {
+            "materia": "082025",
+            "condicion": "aprobada"
+          },
+          {
+            "materia": "082026",
+            "condicion": "aprobada"
+          }
+        ],
+        "paraRendir": [
+          {
+            "materia": "232030",
+            "condicion": "regularizada"
+          },
+          {
+            "materia": "232031",
+            "condicion": "regularizada"
+          },
+          {
+            "materia": "232034",
+            "condicion": "regularizada"
+          },
+          {
+            "materia": "082025",
+            "condicion": "aprobada"
+          },
+          {
+            "materia": "082026",
+            "condicion": "aprobada"
+          }
+        ]
+      }
+    },
+    {
+      "id": "232043",
+      "nombre": "Simulación",
+      "anio": 4,
+      "duracion": "cuatrimestral",
+      "horasSemanales": 6,
+      "correlativas": {
+        "paraCursar": [
+          {
+            "materia": "950704",
+            "condicion": "regularizada"
+          },
+          {
+            "materia": "950703",
+            "condicion": "aprobada"
+          }
+        ],
+        "paraRendir": [
+          {
+            "materia": "950704",
+            "condicion": "regularizada"
+          },
+          {
+            "materia": "950703",
+            "condicion": "aprobada"
+          }
+        ]
+      }
+    },
+    {
+      "id": "232044",
+      "nombre": "Tecnologías para la Automatización",
+      "anio": 4,
+      "duracion": "cuatrimestral",
+      "horasSemanales": 6,
+      "correlativas": {
+        "paraCursar": [
+          {
+            "materia": "232033",
+            "condicion": "regularizada"
+          },
+          {
+            "materia": "950606",
+            "condicion": "regularizada"
+          },
+          {
+            "materia": "950703",
+            "condicion": "aprobada"
+          }
+        ],
+        "paraRendir": [
+          {
+            "materia": "232033",
+            "condicion": "regularizada"
+          },
+          {
+            "materia": "950606",
+            "condicion": "regularizada"
+          },
+          {
+            "materia": "950703",
+            "condicion": "aprobada"
+          }
+        ]
+      }
+    },
+    {
+      "id": "082035",
+      "nombre": "Sistemas de Gestión",
+      "anio": 5,
+      "duracion": "cuatrimestral",
+      "horasSemanales": 8,
+      "correlativas": {
+        "paraCursar": [
+          {
+            "materia": "232042",
+            "condicion": "regularizada"
+          },
+          {
+            "materia": "950309",
+            "condicion": "regularizada"
+          },
+          {
+            "materia": "232034",
+            "condicion": "aprobada"
+          }
+        ],
+        "paraRendir": [
+          {
+            "materia": "232042",
+            "condicion": "regularizada"
+          },
+          {
+            "materia": "950309",
+            "condicion": "regularizada"
+          },
+          {
+            "materia": "232034",
+            "condicion": "aprobada"
+          }
+        ]
+      }
+    },
+    {
+      "id": "082037",
+      "nombre": "Proyecto Final",
+      "anio": 5,
+      "duracion": "anual",
+      "horasSemanales": 6,
+      "correlativas": {
+        "paraCursar": [
+          {
+            "materia": "232040",
+            "condicion": "regularizada"
+          },
+          {
+            "materia": "232041",
+            "condicion": "regularizada"
+          },
+          {
+            "materia": "232045",
+            "condicion": "regularizada"
+          },
+          {
+            "materia": "232031",
+            "condicion": "aprobada"
+          },
+          {
+            "materia": "232034",
+            "condicion": "aprobada"
+          },
+          {
+            "materia": "951603",
+            "condicion": "aprobada"
+          }
+        ],
+        "paraRendir": [
+          {
+            "materia": "082021",
+            "condicion": "aprobada"
+          },
+          {
+            "materia": "082022",
+            "condicion": "aprobada"
+          },
+          {
+            "materia": "232010",
+            "condicion": "aprobada"
+          },
+          {
+            "materia": "232011",
+            "condicion": "aprobada"
+          },
+          {
+            "materia": "950605",
+            "condicion": "aprobada"
+          },
+          {
+            "materia": "950701",
+            "condicion": "aprobada"
+          },
+          {
+            "materia": "950702",
+            "condicion": "aprobada"
+          },
+          {
+            "materia": "951602",
+            "condicion": "aprobada"
+          },
+          {
+            "materia": "082025",
+            "condicion": "aprobada"
+          },
+          {
+            "materia": "082026",
+            "condicion": "aprobada"
+          },
+          {
+            "materia": "082027",
+            "condicion": "aprobada"
+          },
+          {
+            "materia": "232020",
+            "condicion": "aprobada"
+          },
+          {
+            "materia": "951604",
+            "condicion": "aprobada"
+          },
+          {
+            "materia": "950703",
+            "condicion": "aprobada"
+          },
+          {
+            "materia": "950606",
+            "condicion": "aprobada"
+          },
+          {
+            "materia": "951603",
+            "condicion": "aprobada"
+          },
+          {
+            "materia": "232031",
+            "condicion": "aprobada"
+          },
+          {
+            "materia": "232033",
+            "condicion": "aprobada"
+          },
+          {
+            "materia": "232034",
+            "condicion": "aprobada"
+          },
+          {
+            "materia": "950309",
+            "condicion": "aprobada"
+          },
+          {
+            "materia": "950704",
+            "condicion": "aprobada"
+          },
+          {
+            "materia": "232030",
+            "condicion": "aprobada"
+          },
+          {
+            "materia": "232032",
+            "condicion": "aprobada"
+          },
+          {
+            "materia": "950310",
+            "condicion": "aprobada"
+          },
+          {
+            "materia": "232045",
+            "condicion": "aprobada"
+          },
+          {
+            "materia": "232041",
+            "condicion": "aprobada"
+          },
+          {
+            "materia": "232042",
+            "condicion": "aprobada"
+          },
+          {
+            "materia": "232040",
+            "condicion": "aprobada"
+          },
+          {
+            "materia": "232043",
+            "condicion": "aprobada"
+          },
+          {
+            "materia": "232044",
+            "condicion": "aprobada"
+          },
+          {
+            "materia": "082035",
+            "condicion": "aprobada"
+          },
+          {
+            "materia": "082040",
+            "condicion": "aprobada"
+          },
+          {
+            "materia": "232050",
+            "condicion": "aprobada"
+          },
+          {
+            "materia": "232051",
+            "condicion": "aprobada"
+          },
+          {
+            "materia": "232052",
+            "condicion": "aprobada"
+          }
+        ]
+      }
+    },
+    {
+      "id": "082040",
+      "nombre": "Inteligencia Artificial",
+      "anio": 5,
+      "duracion": "cuatrimestral",
+      "horasSemanales": 6,
+      "correlativas": {
+        "paraCursar": [
+          {
+            "materia": "232043",
+            "condicion": "regularizada"
+          },
+          {
+            "materia": "232033",
+            "condicion": "aprobada"
+          },
+          {
+            "materia": "950704",
+            "condicion": "aprobada"
+          }
+        ],
+        "paraRendir": [
+          {
+            "materia": "232043",
+            "condicion": "regularizada"
+          },
+          {
+            "materia": "232033",
+            "condicion": "aprobada"
+          },
+          {
+            "materia": "950704",
+            "condicion": "aprobada"
+          }
+        ]
+      }
+    },
+    {
+      "id": "232050",
+      "nombre": "Ciencia de Datos",
+      "anio": 5,
+      "duracion": "cuatrimestral",
+      "horasSemanales": 6,
+      "correlativas": {
+        "paraCursar": [
+          {
+            "materia": "232043",
+            "condicion": "regularizada"
+          },
+          {
+            "materia": "232030",
+            "condicion": "aprobada"
+          },
+          {
+            "materia": "950704",
+            "condicion": "aprobada"
+          }
+        ],
+        "paraRendir": [
+          {
+            "materia": "232043",
+            "condicion": "regularizada"
+          },
+          {
+            "materia": "232030",
+            "condicion": "aprobada"
+          },
+          {
+            "materia": "950704",
+            "condicion": "aprobada"
+          }
+        ]
+      }
+    },
+    {
+      "id": "232051",
+      "nombre": "Gestión Gerencial",
+      "anio": 5,
+      "duracion": "cuatrimestral",
+      "horasSemanales": 6,
+      "correlativas": {
+        "paraCursar": [
+          {
+            "materia": "232045",
+            "condicion": "regularizada"
+          },
+          {
+            "materia": "950310",
+            "condicion": "regularizada"
+          },
+          {
+            "materia": "950309",
+            "condicion": "aprobada"
+          }
+        ],
+        "paraRendir": [
+          {
+            "materia": "232045",
+            "condicion": "regularizada"
+          },
+          {
+            "materia": "950310",
+            "condicion": "regularizada"
+          },
+          {
+            "materia": "950309",
+            "condicion": "aprobada"
+          }
+        ]
+      }
+    },
+    {
+      "id": "232052",
+      "nombre": "Seguridad en los Sistemas de Información",
+      "anio": 5,
+      "duracion": "cuatrimestral",
+      "horasSemanales": 6,
+      "correlativas": {
+        "paraCursar": [
+          {
+            "materia": "232041",
+            "condicion": "regularizada"
+          },
+          {
+            "materia": "232045",
+            "condicion": "regularizada"
+          },
+          {
+            "materia": "232031",
+            "condicion": "aprobada"
+          },
+          {
+            "materia": "232032",
+            "condicion": "aprobada"
+          }
+        ],
+        "paraRendir": [
+          {
+            "materia": "232041",
+            "condicion": "regularizada"
+          },
+          {
+            "materia": "232045",
+            "condicion": "regularizada"
+          },
+          {
+            "materia": "232031",
+            "condicion": "aprobada"
+          },
+          {
+            "materia": "232032",
+            "condicion": "aprobada"
+          }
+        ]
+      }
+    }
+  ]
+}
