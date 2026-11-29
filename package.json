@@ -3,7 +3,8 @@
   "private": true,
   "workspaces": ["apps/*", "packages/*"],
   "scripts": {
-    "test": "npm run test --workspaces --if-present",
-    "build": "npm run build --workspaces --if-present"
+    "test": "npm run test --workspaces --if-present && npm run validar-planes",
+    "build": "npm run build --workspaces --if-present",
+    "validar-planes": "npm run build -w @dashboard-materias/dominio && node scripts/validar-planes.mjs"
   }
 }

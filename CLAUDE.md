@@ -7,10 +7,11 @@ Es un proyecto personal que también va a ser parte de mi portfolio, así que me
 ## Cómo quiero que trabajemos
 
 - Soy estudiante de 4to año. Sé TypeScript, React, Node con Express, Prisma y JWT, pero **nunca armé un monorepo** ni usé Expo. Explicame lo nuevo cuando aparezca, con ejemplos concretos.
-- Vamos **de a un paso por vez**. Antes de cada etapa, contame qué vas a hacer y esperá mi OK. Al terminar un paso, decime cómo probarlo y qué commit sugerís.
+- Vamos **de a un paso por vez**. Antes de cada etapa, contame qué vas a hacer y esperá mi OK. Al terminar un paso, decime cómo probarlo.
+- **Commits:** al terminar cada paso, corré los tests (`npm test` desde la raíz). Si pasan, hacé vos el commit con un mensaje en español. Antes de cada commit revisá lo que está en stage (`git diff --cached --name-only`) y confirmá que no entre nada de `datos/privado`. Si los tests fallan, no commitees: contame qué falló.
 - Cambios chicos y fáciles de revisar. Nada de generar media app de una.
 - Si algo de este documento no cierra o ves una forma mejor, decímelo antes de hacerlo distinto.
-- No hagas push ni crees ramas remotas sin preguntarme. Los commits, en español.
+- **El push lo hago yo.** No hagas push ni crees ramas remotas.
 - Trabajo en **Windows**, con PowerShell y Git Bash. Tené en cuenta las diferencias de comandos (por ejemplo, `mkdir` en PowerShell crea una sola carpeta por vez).
 - En textos que voy a presentar yo (README, descripciones), no uses rayas ni guiones largos como signo de puntuación; usá comas o paréntesis.
 
@@ -287,7 +288,7 @@ El verde y el oliva de la paleta no tienen contraste suficiente como texto: van 
 4. Estado de una materia (con el orden de resolución), incluyendo vencimiento e intentos restantes.
 5. Correlativas: disponible, puede rendir, qué habilita.
 6. Nota, aplazos, aprobadas sin nota y los dos promedios. Progreso de la carrera.
-7. Validaciones de carga de progreso.
+7. Validaciones de carga de progreso. Acá el schema del progreso pasa de ser una lista a `{ planId, materias }`, como en mi archivo real: el progreso tiene que saber a qué plan pertenece. Las `electivas` quedan para cuando se modelen.
 
 Todas funciones puras, sin dependencias de base de datos ni de React. Cada punto con sus tests, usando los ejemplos de este documento.
 
@@ -295,7 +296,9 @@ Todas funciones puras, sin dependencias de base de datos ni de React. Cada punto
 
 Cargar el plan de Sistemas UTN FRBA en el formato JSON y correr la validación. Yo te paso las materias y correlativas.
 
-Estado: el plan K23 está en `datos/planes` y pasa `validarPlan` en los dos modos (36 materias, 103 correlativas, sin ciclos ni referencias rotas). Quedan los pendientes del régimen y de las correlativas para rendir (ver "Pendientes por definir").
+Estado: el plan K23 está en `datos/planes` y pasa `validarPlan` en los dos modos (36 materias, 103 correlativas, sin ciclos ni referencias rotas). Quedan los pendientes del régimen (ver "Pendientes por definir").
+
+**Correlativas para rendir del K23 (confirmadas).** En 26 de las 27 materias con correlativas, `paraRendir` es idéntica a `paraCursar` (todas salvo Proyecto Final), y muchas piden para rendir una correlativa solo "regularizada". Parecía un copiado del Guaraní, pero **es correcto**. Evidencia: aprobé Análisis Numérico (`232033`) por promoción en julio de 2026 teniendo Análisis Matemático II (`950703`), su correlativa, solo regularizada. En el K23, para aprobar alcanza con la correlativa regularizada. No "corregir" estos datos.
 
 ### Etapa 3: `apps/api`
 
@@ -320,7 +323,6 @@ Expo + TypeScript siguiendo las pantallas y el estilo de arriba, consumiendo la 
 ## Pendientes por definir
 
 - **Valores del régimen UTN sin confirmar:** en el plan puse `aprobacion: 6` y las dos reglas de vencimiento en `null`. Ninguno de los dos está confirmado.
-- **Correlativas para rendir del K23, a revisar:** en 26 de las 27 materias con correlativas, `paraRendir` es idéntica a `paraCursar` (todas salvo Proyecto Final), y en 24 piden para rendir una correlativa solo "regularizada". Puede ser así en el K23, pero también puede ser un copiado del Guaraní: hay que confirmarlo con el PDF del plan.
 - **Requisitos que no son una materia** ("tener 20 aprobadas", "todo primer año aprobado"): se suman como otro tipo de requisito sin romper lo existente. Los casos concretos del K23 son los tres de abajo.
 - **Electivas por horas.** No son materias fijas: el K23 pide 42 horas de electivas en total (6 en 3er nivel, 12 en 4to y 24 en 5to). Cada electiva tiene sus horas semanales (`horasSemanales`, ya en el schema). Mi progreso ya tiene una lista `electivas` con `{ id, nombre, horasSemanales, intentos }`, que sirve de punto de partida para el modelo.
 - **Práctica Profesional Supervisada (PPS):** 200 horas reloj, requisito para rendir Proyecto Final. Probablemente es el código `231699`. No es una materia con nota ni cursada.
