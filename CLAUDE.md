@@ -27,6 +27,8 @@ Es un proyecto personal que también va a ser parte de mi portfolio, así que me
 | Tests | Vitest (si preferís Jest, explicame por qué) |
 | Deploy | A definir en la etapa final |
 
+**TypeScript 7:** el repo usa TypeScript 7, que todavía no tiene completa la API interna que usan algunas herramientas (por ejemplo typescript-eslint). Si una herramienta falla por eso, **avisame antes de cambiar nada**. La solución prevista es instalar TypeScript 6 al lado con un alias de npm, sin sacar el 7.
+
 Es el mismo stack que uso en otro proyecto (Chino Diaz), salvo la app móvil y la base. Uso Postgres también en local (no SQLite) para que desarrollo y producción sean iguales.
 
 ## Estado actual del repo
@@ -37,11 +39,21 @@ Monorepo con npm workspaces, subido a GitHub (`miridieguez/dashboard-materias`).
 dashboard-materias/
   apps/            (vacía)
   packages/
-    dominio/       paquete creado (TypeScript 7, Vitest 5), sin lógica todavía
+    dominio/       TypeScript 7, Vitest 5, Zod 4. Tiene schemas, tipos y validación del plan (pasos 1 a 3 de la etapa 1)
   .gitignore       node_modules, dist, .env, .expo
   package.json     workspaces ["apps/*", "packages/*"]; scripts test y build que corren en todos los paquetes
   tsconfig.base.json   target ES2022, strict, esModuleInterop, skipLibCheck, forceConsistentCasingInFileNames
 ```
+
+Datos reales, fuera de los paquetes:
+
+```
+datos/
+  planes/plan-utn-frba-sistemas-2023.json   mi plan real (K23, 36 materias, ids = códigos oficiales). Se commitea
+  privado/progreso-miranda.json             mi progreso real, con mis notas. Está en el .gitignore
+```
+
+**`datos/privado` nunca se commitea ni se copia a un archivo que se commitee** (tests, fixtures, ejemplos). Se puede leer para probar en local, imprimiendo solo estructura (cantidades, ids, errores), no notas.
 
 Comandos desde la raíz: `npm test` (todos los paquetes), `npm test -w @dashboard-materias/dominio` (uno solo), `npm run build`.
 
@@ -86,6 +98,11 @@ Esta es la parte más importante. Los nombres del dominio van en español (`Plan
 5. **El usuario siempre puede cargar a mano.** Las reglas sirven para calcular, no para bloquear casos raros.
 6. **Funciones puras.** Todo recibe el plan y el progreso y devuelve datos. Lo que depende del momento (el vencimiento por fecha) recibe `hoy` como parámetro, nunca lee el reloj.
 7. **Zod valida la forma; `dominio` valida la lógica.** Los schemas Zod revisan campos, tipos y rangos del JSON que llega, y los tipos de TypeScript se infieren de ellos (`z.infer`), así hay una sola fuente de verdad. Arriba van las validaciones semánticas (referencias, ciclos, orden de intentos). Los errores se devuelven con un código y datos, no con texto armado, para que la app escriba los mensajes.
+8. **Dos modos de validación, con los mismos schemas.**
+    - **Estricto** (rechaza claves desconocidas): para lo que entra a la API (planes subidos, intentos cargados). Es el modo por defecto.
+    - **Tolerante** (ignora y descarta claves desconocidas): para lo que la app lee del servidor, así una versión vieja de la app no deja de andar cuando el servidor agrega un campo.
+    - Cómo se hace: los schemas se arman con una función que recibe el constructor de objetos (`z.strictObject` o `z.object`) y se exportan ya armados en `esquemas.estricto` y `esquemas.tolerante`. Los dos dan exactamente el mismo tipo.
+    - **Límite:** el modo tolerante solo cubre campos nuevos. Un valor nuevo en un enum (otro `tipo` de intento, otra `condicion`) sigue rompiendo a las apps viejas. Por eso, al evolucionar el formato: agregar campos opcionales es seguro; agregar valores a un enum hay que pensarlo como un cambio que rompe.
 
 ### El plan
 
@@ -107,7 +124,7 @@ Esta es la parte más importante. Los nombres del dominio van en español (`Plan
       "id": "am2",
       "nombre": "Análisis Matemático II",
       "anio": 2,
-      "duracion": "cuatrimestral",
+      "duracion": "Cuatrimestral",
       "correlativas": {
         "paraCursar": [ { "materia": "am1", "condicion": "regularizada" } ],
         "paraRendir": [ { "materia": "am1", "condicion": "aprobada" } ]
@@ -117,6 +134,11 @@ Esta es la parte más importante. Los nombres del dominio van en español (`Plan
 }
 ```
 
+- Los ids (de plan y de materia) solo llevan minúsculas, números y guiones, porque terminan en URLs, en la base y en el progreso guardado.
+- Se rechazan las claves desconocidas (`strictObject`): un error de tipeo en un plan subido a mano tiene que fallar, no ignorarse.
+- `correlativas`, `paraCursar` y `paraRendir` se pueden omitir; valen listas vacías.
+- `horasSemanales`: opcional, número positivo (admite decimales). Por ahora solo se muestra; después sirve para las electivas por horas.
+- `duracion`: texto libre y opcional ("Anual", "Cuatrimestral", "Semestral", "Bimestral"...). No se usa en ningún cálculo, solo se muestra, y cada facultad tiene sus duraciones. Como texto, además, no tiene el problema de los enums con las apps viejas.
 - `id`: lleva el año del plan (`utn-frba-sistemas-2023`). Un plan nuevo de la carrera es **otro plan**, con otro id.
 - `version`: número entero que sube con cada corrección del mismo plan (una correlativa mal cargada, un nombre). En una corrección **los ids de las materias no cambian**, así el progreso guardado sigue apuntando bien.
 - `escala.aprobacion`: nota mínima para aprobar un final. Sirve para validar y para saber si un intento es aprobado o aplazo. Una promoción o equivalencia con nota menor a `aprobacion` es inválida.
@@ -273,6 +295,8 @@ Todas funciones puras, sin dependencias de base de datos ni de React. Cada punto
 
 Cargar el plan de Sistemas UTN FRBA en el formato JSON y correr la validación. Yo te paso las materias y correlativas.
 
+Estado: el plan K23 está en `datos/planes` y pasa `validarPlan` en los dos modos (36 materias, 103 correlativas, sin ciclos ni referencias rotas). Quedan los pendientes del régimen y de las correlativas para rendir (ver "Pendientes por definir").
+
 ### Etapa 3: `apps/api`
 
 - Express + TypeScript, Prisma 7, Postgres en Docker para local.
@@ -295,7 +319,10 @@ Expo + TypeScript siguiendo las pantallas y el estilo de arriba, consumiendo la 
 
 ## Pendientes por definir
 
-- Valores reales del plan UTN: año del plan (se confirma en la etapa 2), nota mínima del final, máximo de aplazos.
-- Requisitos que no son una materia ("tener 20 aprobadas", "todo primer año aprobado"): se suman como otro tipo de requisito sin romper lo existente.
-- Electivas como bolsa de horas o créditos.
+- **Valores del régimen UTN sin confirmar:** en el plan puse `aprobacion: 6` y las dos reglas de vencimiento en `null`. Ninguno de los dos está confirmado.
+- **Correlativas para rendir del K23, a revisar:** en 26 de las 27 materias con correlativas, `paraRendir` es idéntica a `paraCursar` (todas salvo Proyecto Final), y en 24 piden para rendir una correlativa solo "regularizada". Puede ser así en el K23, pero también puede ser un copiado del Guaraní: hay que confirmarlo con el PDF del plan.
+- **Requisitos que no son una materia** ("tener 20 aprobadas", "todo primer año aprobado"): se suman como otro tipo de requisito sin romper lo existente. Los casos concretos del K23 son los tres de abajo.
+- **Electivas por horas.** No son materias fijas: el K23 pide 42 horas de electivas en total (6 en 3er nivel, 12 en 4to y 24 en 5to). Cada electiva tiene sus horas semanales (`horasSemanales`, ya en el schema). Mi progreso ya tiene una lista `electivas` con `{ id, nombre, horasSemanales, intentos }`, que sirve de punto de partida para el modelo.
+- **Práctica Profesional Supervisada (PPS):** 200 horas reloj, requisito para rendir Proyecto Final. Probablemente es el código `231699`. No es una materia con nota ni cursada.
+- **Títulos intermedios:** el K23 da el título de Analista al completar los tres primeros niveles, el Seminario Integrador y 8 horas de electivas. La app tiene que mostrar el progreso hacia cada título (no solo hacia el título final). El Seminario Integrador todavía no está en el plan.
 - Dónde se despliega la API.
